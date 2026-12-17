@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gustavo Mejía | Ingeniero de IA y full-stack</title>
+  <meta name="description" content="Ingeniero de IA y desarrollador full-stack en Guayaquil. Diseño productos con IA, automatizo flujos y superviso agentes que escriben y prueban código.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Gustavo Mejía | Ingeniero de IA y full-stack">
+  <meta property="og:description" content="Ingeniero de IA que lleva software a producción. Guayaquil, Ecuador.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    /* Aplica el tema guardado antes de pintar, para evitar el parpadeo */
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#inicio" aria-label="Gustavo Mejía">Gustavo Mejía</a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#trayectoria" data-i18n="nav.path">Trayectoria</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="tool" id="lang" type="button" aria-label="Cambiar idioma">EN</button>
+        <button class="tool" id="theme" type="button" aria-label="Cambiar tema" data-i18n-aria="theme.aria"><span data-i18n="theme.label">Tema</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. Inicio: split asimétrico -->
+    <section class="hero wrap" id="inicio">
+      <div class="hero__text">
+        <h1 data-i18n="hero.title">Ingeniero de IA que lleva software a producción.</h1>
+        <p class="lead" data-i18n="hero.sub">Full-stack certificado en Guayaquil. Diseño productos con IA, automatizo flujos y superviso agentes que escriben y prueban el código.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#proyectos" data-i18n="cta.projects">Ver proyectos</a>
+          <a class="btn" href="#contacto" data-i18n="nav.contact">Contacto</a>
+        </div>
+      </div>
+      <figure class="portrait" id="portrait">
+        <img id="portrait-img" src="assets/img/foto.jpg" alt="Retrato de Gustavo Mejía" width="640" height="800" hidden>
+        <div class="portrait__mono" id="portrait-mono" aria-hidden="true">GM</div>
+      </figure>
+    </section>
+
+    <!-- 2. Sobre mí: columna de lectura -->
+    <section class="block wrap" id="sobre-mi">
+      <h2 data-i18n="about.title">Construyo sistemas, no solo pantallas.</h2>
+      <div class="prose">
+        <p data-i18n="about.p1">Tengo 20 años, estudio Ingeniería en Ciencias de la Computación en la UEES y trabajo en desarrollo de software de tiempo completo. Mi foco es la ingeniería de IA: integrar, orquestar y evaluar modelos y agentes dentro de productos reales. No es ingeniería de machine learning, no entreno modelos.</p>
+        <p data-i18n="about.p2">Me gusta cerrar el ciclo completo: entender el problema, diseñar la arquitectura, construirla con agentes bajo reglas claras, probarla y desplegarla. También he dictado capacitaciones de IA aplicada para construir agentes que atienden 24/7.</p>
+      </div>
+      <dl class="facts">
+        <div><dt data-i18n="facts.where">Dónde</dt><dd>Guayaquil, Ecuador</dd></div>
+        <div><dt data-i18n="facts.studies">Estudios</dt><dd data-i18n="facts.studies.v">Ingeniería en Ciencias de la Computación, UEES</dd></div>
+        <div><dt data-i18n="facts.lang">Idiomas</dt><dd data-i18n="facts.lang.v">Español nativo, inglés C1</dd></div>
+      </dl>
+    </section>
+
+    <!-- 3. Trayectoria: línea de tiempo vertical -->
+    <section class="block wrap" id="trayectoria">
+      <h2 data-i18n="path.title">Trayectoria</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">2026</span>
+          <div>
+            <h3 data-i18n="path.t6.h">Software en producción</h3>
+            <p data-i18n="path.t6.p">Desarrollo de una plataforma de atención con IA, un sistema para restaurantes y facturación electrónica. Participo en la incubación de una startup pequeña con potencial de crecer.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when" data-i18n="path.t5.when">Ene a mar 2026</span>
+          <div>
+            <h3 data-i18n="path.t5.h">Prácticas profesionales, 240 h</h3>
+            <p data-i18n="path.t5.p">En una empresa de redes: una aplicación web full-stack para administrar routers de forma remota, automatización con n8n e IA, servidores, SQL y arquitectura escalable.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when" data-i18n="path.t4.when">Ene 2026</span>
+          <div>
+            <h3 data-i18n="path.t4.h">Full Stack Developer, ESPOL</h3>
+            <p data-i18n="path.t4.p">Bootcamp de 280 horas, aprobado con proyectos que acreditan las habilidades técnicas.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2025</span>
+          <div>
+            <h3 data-i18n="path.t3.h">Redes, IA y videojuegos</h3>
+            <p data-i18n="path.t3.p">Certificación en redes (NAS-CBR), capacitaciones y un juego en Unity. En la UEES, proyectos de estructuras de datos y sistemas operativos.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2024</span>
+          <div>
+            <h3 data-i18n="path.t2.h">Primeros proyectos en la UEES</h3>
+            <p data-i18n="path.t2.p">Web con Laravel, apps Android y juegos en Unity.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when" data-i18n="path.t1.when">2022 a 2023</span>
+          <div>
+            <h3 data-i18n="path.t1.h">Presidente del consejo estudiantil</h3>
+            <p data-i18n="path.t1.p">Graduado con honores académicos.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. Proyectos profesionales: bento de 5 celdas -->
+    <section class="block wrap" id="proyectos">
+      <h2 data-i18n="proj.title">Proyectos de producción</h2>
+      <p class="note" data-i18n="proj.note">Los nombres de producto y de cliente son privados. Cuento qué construí y con qué.</p>
+      <div class="bento">
+        <article class="cell cell--a">
+          <h3 data-i18n="proj.a.h">Plataforma de atención con IA</h3>
+          <p data-i18n="proj.a.p">WhatsApp, Instagram y Google en una sola bandeja, con un asistente que responde con base en el conocimiento del negocio. Integración con la API de WhatsApp de Meta, Meta Ads y medición de conversiones.</p>
+          <ul class="tags"><li>Go</li><li>React</li><li>TypeScript</li><li>Qdrant</li><li>Docker</li></ul>
+        </article>
+        <article class="cell cell--b">
+          <h3 data-i18n="proj.b.h">Sistema para restaurantes</h3>
+          <p data-i18n="proj.b.p">Punto de venta, comandas, impresión y facturación. En producción con un cliente real.</p>
+          <ul class="tags"><li>Go</li><li>React</li><li>PostgreSQL</li></ul>
+        </article>
+        <article class="cell cell--c">
+          <h3 data-i18n="proj.c.h">Facturación electrónica</h3>
+          <p data-i18n="proj.c.p">Emisión de comprobantes y comunicación con el SRI de Ecuador.</p>
+          <ul class="tags"><li>Go</li><li>XML</li></ul>
+        </article>
+        <article class="cell cell--d">
+          <h3 data-i18n="proj.d.h">Comercio exterior</h3>
+          <p data-i18n="proj.d.p">Lectura y verificación de documentos de importación.</p>
+          <ul class="tags"><li>Go</li><li>React</li><li>SQL</li></ul>
+        </article>
+        <article class="cell cell--e">
+          <h3 data-i18n="proj.e.h">Sistema de agentes de IA</h3>
+          <p data-i18n="proj.e.p">Orquestación de varios agentes con reglas que bloquean lo peligroso y verificación antes de subir cambios.</p>
+          <ul class="tags"><li>Claude</li><li>Codex</li><li>Git hooks</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Cómo trabajo: lista de verbos -->
+    <section class="block wrap" id="metodo">
+      <h2 data-i18n="how.title">Cómo trabajo con agentes</h2>
+      <div class="method">
+        <div><h3 data-i18n="how.a.h">Diseño</h3><p data-i18n="how.a.p">Defino el sistema, las reglas y qué significa terminado.</p></div>
+        <div><h3 data-i18n="how.b.h">Delego</h3><p data-i18n="how.b.p">Varios agentes escriben en ramas separadas, cada uno con una tarea acotada.</p></div>
+        <div><h3 data-i18n="how.c.h">Verifico</h3><p data-i18n="how.c.p">Otro agente revisa con evidencia, y hooks locales bloquean cambios peligrosos.</p></div>
+        <div><h3 data-i18n="how.d.h">Publico</h3><p data-i18n="how.d.p">Solo yo subo a producción, y compruebo que quedó funcionando.</p></div>
+      </div>
+    </section>
+
+    <!-- 6. Certificaciones: libro de cifras -->
+    <section class="block wrap" id="certificaciones">
+      <h2 data-i18n="cert.title">Formación y certificaciones</h2>
+      <ul class="ledger">
+        <li><span class="num">280 h</span><div><h3>Full Stack Developer</h3><p data-i18n="cert.a">Coding Bootcamps ESPOL, enero de 2026.</p></div></li>
+        <li><span class="num">240 h</span><div><h3 data-i18n="cert.b.h">Prácticas profesionales</h3><p data-i18n="cert.b.p">Empresa de redes y tecnología, de enero a marzo de 2026.</p></div></li>
+        <li><span class="num">NAS-CBR</span><div><h3 data-i18n="cert.c.h">Redes y MikroTik</h3><p data-i18n="cert.c.p">Certificación en conceptos básicos de redes, noviembre de 2025.</p></div></li>
+        <li><span class="num">C1</span><div><h3 data-i18n="cert.d.h">Inglés avanzado</h3><p>ITEP.</p></div></li>
+      </ul>
+    </section>
+
+    <!-- 7. Trabajos universitarios: carril con snap -->
+    <section class="block wrap" id="universidad">
+      <h2 data-i18n="uni.title">Trabajos de la universidad</h2>
+      <p class="note" data-i18n="uni.note">Código abierto en mi GitHub, materia por materia.</p>
+      <ul class="rail" tabindex="0" aria-label="Repositorios">
+        <li><a href="https://github.com/GustavoMejia-UEES/UCOM351-TypeORM-Taller-P2" rel="noopener"><strong>Backend con TypeORM</strong><span>TypeScript, NestJS, PostgreSQL</span></a></li>
+        <li><a href="https://github.com/GustavoMejia-UEES/UCOM351-TALLER8-album-integracion-angular" rel="noopener"><strong data-i18n="uni.r2">Integración Angular y NestJS</strong><span>TypeScript, Angular</span></a></li>
+        <li><a href="https://github.com/GustavoMejia-UEES/Hotel-Proyecto" rel="noopener"><strong data-i18n="uni.r3">Sistema de hotel</strong><span>PHP, Laravel</span></a></li>
+        <li><a href="https://github.com/GustavoMejia-UEES/proyecto-ed-p2-backend" rel="noopener"><strong data-i18n="uni.r4">Estructuras de datos</strong><span>Java, TypeScript</span></a></li>
+        <li><a href="https://github.com/GustavoMejia-UEES/Proyecto-de-UCOM-418-Sistemas-Operativos-Paralelo-81-Mejia-Pastor" rel="noopener"><strong data-i18n="uni.r5">Sistemas operativos</strong><span>Python</span></a></li>
+        <li><a href="https://github.com/GustavoMejia-UEES/NovaPeak" rel="noopener"><strong>NovaPeak</strong><span data-i18n="uni.r6">Juego en Unity, C#</span></a></li>
+        <li><a href="https://github.com/GustavoMejia-UEES/spacehack-2026" rel="noopener"><strong>SpaceHack 2026</strong><span>TypeScript</span></a></li>
+        <li><a href="https://github.com/GustavoMejia-UEES?tab=repositories" rel="noopener"><strong data-i18n="uni.all">Ver todos los repositorios</strong><span>GitHub</span></a></li>
+      </ul>
+    </section>
+
+    <!-- 8. Stack -->
+    <section class="block wrap" id="stack">
+      <h2 data-i18n="stack.title">Herramientas</h2>
+      <div class="stack">
+        <div><h3>Backend</h3><p>Go, NestJS, Java, PHP y Laravel, Python, SQL, PostgreSQL</p></div>
+        <div><h3>Frontend</h3><p>React, TypeScript, Angular, HTML y CSS</p></div>
+        <div><h3 data-i18n="stack.ai">IA y automatización</h3><p data-i18n="stack.ai.p">Orquestación de agentes (Claude, Codex, Antigravity), Qdrant, n8n, APIs de WhatsApp de Meta</p></div>
+        <div><h3 data-i18n="stack.infra">Infraestructura</h3><p data-i18n="stack.infra.p">Docker, Coolify, Linux, redes y MikroTik RouterOS</p></div>
+      </div>
+    </section>
+
+    <!-- 9. Contacto -->
+    <section class="contact wrap" id="contacto">
+      <h2 data-i18n="contact.title">Hablemos.</h2>
+      <p class="lead" data-i18n="contact.sub">Si tienes un producto con IA por construir o un equipo que necesita un ingeniero, escríbeme.</p>
+      <ul class="links" id="contact-links"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>Gustavo Mejía</span>
+      <span data-i18n="foot.note">Hecho a mano, sin frameworks.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
