@@ -9,7 +9,7 @@
 
   /* Entrada al hacer scroll */
   if (!reduce && "IntersectionObserver" in window) {
-    var targets = $$(".block .idx, .block h2, .prose, .facts, .cell, .step, .know__c, .stack > div, .rail, .ring, .contact > *");
+    var targets = $$(".block .idx, .block h2, .prose, .facts, .cell, .step, .know__c, .stack > div, .repos li, .ring, .contact > *");
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });

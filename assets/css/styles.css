@@ -160,6 +160,11 @@ p{max-width:65ch}
 .rail a:hover{border-color:var(--accent);transform:translateY(-4px)}
 .rail span{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
 
+.repos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.repos a{display:flex;flex-direction:column;gap:.4rem;height:100%;padding:1.2rem;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.repos a:hover{border-color:var(--accent)}
+.repos span{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+
 /* Anillo 3D de herramientas */
 .ring{height:270px;margin:.5rem 0 2.5rem;display:grid;place-items:center;perspective:1100px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
