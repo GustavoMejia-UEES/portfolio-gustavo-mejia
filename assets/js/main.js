@@ -36,10 +36,25 @@
     });
   }
 
+  /* Parte un texto en palabras animables (cada una en su máscara) */
+  function split(el, txt) {
+    el.textContent = "";
+    txt.split(" ").forEach(function (word, i, arr) {
+      var w = document.createElement("span"); w.className = "w";
+      var wi = document.createElement("span"); wi.className = "wi";
+      wi.style.setProperty("--i", i); wi.textContent = word;
+      w.appendChild(wi); el.appendChild(w);
+      if (i < arr.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+  }
+
   function apply(next) {
     lang = next;
     root.lang = next;
-    nodes.forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    nodes.forEach(function (el) {
+      var txt = t(el.dataset.i18n);
+      if (el.hasAttribute("data-split")) split(el, txt); else el.textContent = txt;
+    });
     ariaNodes.forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     document.title = t("title");
     if (metaDesc) metaDesc.setAttribute("content", t("description"));
@@ -83,19 +98,4 @@
     probe.src = img.getAttribute("src");
   }
 
-  /* Entrada al hacer scroll con IntersectionObserver (sin listeners de scroll) */
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && "IntersectionObserver" in window) {
-    var targets = document.querySelectorAll(".block h2, .prose, .facts, .timeline li, .cell, .method > div, .ledger li, .stack > div, .rail, .contact > *");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    targets.forEach(function (el, i) {
-      el.classList.add("reveal");
-      el.style.transitionDelay = (i % 4) * 60 + "ms";
-      io.observe(el);
-    });
-  }
 })();

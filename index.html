@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gustavo Mejía | Ingeniero de IA y full-stack</title>
   <meta name="description" content="Ingeniero de IA y desarrollador full-stack en Guayaquil. Diseño productos con IA, automatizo flujos y superviso agentes que escriben y prueban código.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="Gustavo Mejía | Ingeniero de IA y full-stack">
   <meta property="og:description" content="Ingeniero de IA que lleva software a producción. Guayaquil, Ecuador.">
   <meta property="og:type" content="website">
@@ -13,17 +13,21 @@
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
-    /* Aplica el tema guardado antes de pintar, para evitar el parpadeo */
+    /* Aplica el tema antes de pintar. Por defecto oscuro; respeta la elección guardada. */
     document.documentElement.classList.add('js');
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    var th = 'dark';
+    try { th = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+    document.documentElement.dataset.theme = th;
   </script>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
   <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
   <header class="nav">
     <div class="wrap nav__in">
-      <a class="brand" href="#inicio" aria-label="Gustavo Mejía">Gustavo Mejía</a>
+      <a class="brand" href="#inicio" aria-label="Gustavo Mejía"><span class="brand__dot" aria-hidden="true"></span>Gustavo Mejía</a>
       <nav class="nav__links" aria-label="Principal">
         <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
         <a href="#trayectoria" data-i18n="nav.path">Trayectoria</a>
@@ -38,24 +42,33 @@
   </header>
 
   <main id="contenido">
-    <!-- 1. Inicio: split asimétrico -->
+    <!-- Inicio -->
     <section class="hero wrap" id="inicio">
       <div class="hero__text">
-        <h1 data-i18n="hero.title">Ingeniero de IA que lleva software a producción.</h1>
+        <p class="status"><span class="status__dot" aria-hidden="true"></span><span data-i18n="hero.status">Guayaquil, Ecuador</span></p>
+        <h1 data-i18n="hero.title" data-split>Ingeniero de IA que lleva software a producción.</h1>
         <p class="lead" data-i18n="hero.sub">Full-stack certificado en Guayaquil. Diseño productos con IA, automatizo flujos y superviso agentes que escriben y prueban el código.</p>
         <div class="cta">
           <a class="btn btn--primary" href="#proyectos" data-i18n="cta.projects">Ver proyectos</a>
           <a class="btn" href="#contacto" data-i18n="nav.contact">Contacto</a>
         </div>
       </div>
-      <figure class="portrait" id="portrait">
-        <img id="portrait-img" src="assets/img/foto.jpg" alt="Retrato de Gustavo Mejía" width="640" height="800" hidden>
-        <div class="portrait__mono" id="portrait-mono" aria-hidden="true">GM</div>
-      </figure>
+
+      <div class="stage" id="stage">
+        <canvas id="orb" aria-hidden="true"></canvas>
+        <figure class="portrait" id="portrait">
+          <img id="portrait-img" src="assets/img/foto.jpg" alt="Retrato de Gustavo Mejía" width="640" height="800" hidden>
+          <div class="portrait__mono" id="portrait-mono" aria-hidden="true">GM</div>
+        </figure>
+        <span class="chip chip--1" style="--d:22px" data-i18n="chip.a">Agentes</span>
+        <span class="chip chip--2" style="--d:-30px" data-i18n="chip.b">Producción</span>
+        <span class="chip chip--3" style="--d:38px" data-i18n="chip.c">Full-stack</span>
+      </div>
     </section>
 
-    <!-- 2. Sobre mí: columna de lectura -->
+    <!-- 01 Sobre mí -->
     <section class="block wrap" id="sobre-mi">
+      <p class="idx" aria-hidden="true">01</p>
       <h2 data-i18n="about.title">Construyo sistemas, no solo pantallas.</h2>
       <div class="prose">
         <p data-i18n="about.p1">Tengo 20 años, estudio Ingeniería en Ciencias de la Computación en la UEES y trabajo en desarrollo de software de tiempo completo. Mi foco es la ingeniería de IA: integrar, orquestar y evaluar modelos y agentes dentro de productos reales. No es ingeniería de machine learning, no entreno modelos.</p>
@@ -64,14 +77,15 @@
       <dl class="facts">
         <div><dt data-i18n="facts.where">Dónde</dt><dd>Guayaquil, Ecuador</dd></div>
         <div><dt data-i18n="facts.studies">Estudios</dt><dd data-i18n="facts.studies.v">Ingeniería en Ciencias de la Computación, UEES</dd></div>
-        <div><dt data-i18n="facts.lang">Idiomas</dt><dd data-i18n="facts.lang.v">Español nativo, inglés C1</dd></div>
+        <div><dt data-i18n="facts.lang">Idiomas</dt><dd data-i18n="facts.lang.v">Español nativo, inglés avanzado</dd></div>
       </dl>
     </section>
 
-    <!-- 3. Trayectoria: línea de tiempo vertical -->
+    <!-- 02 Trayectoria -->
     <section class="block wrap" id="trayectoria">
+      <p class="idx" aria-hidden="true">02</p>
       <h2 data-i18n="path.title">Trayectoria</h2>
-      <ol class="timeline">
+      <ol class="timeline" id="timeline">
         <li>
           <span class="when">2026</span>
           <div>
@@ -82,7 +96,7 @@
         <li>
           <span class="when" data-i18n="path.t5.when">Ene a mar 2026</span>
           <div>
-            <h3 data-i18n="path.t5.h">Prácticas profesionales, 240 h</h3>
+            <h3 data-i18n="path.t5.h">Prácticas profesionales</h3>
             <p data-i18n="path.t5.p">En una empresa de redes: una aplicación web full-stack para administrar routers de forma remota, automatización con n8n e IA, servidores, SQL y arquitectura escalable.</p>
           </div>
         </li>
@@ -90,14 +104,14 @@
           <span class="when" data-i18n="path.t4.when">Ene 2026</span>
           <div>
             <h3 data-i18n="path.t4.h">Full Stack Developer, ESPOL</h3>
-            <p data-i18n="path.t4.p">Bootcamp de 280 horas, aprobado con proyectos que acreditan las habilidades técnicas.</p>
+            <p data-i18n="path.t4.p">Bootcamp intensivo aprobado con proyectos que acreditan las habilidades técnicas.</p>
           </div>
         </li>
         <li>
           <span class="when">2025</span>
           <div>
             <h3 data-i18n="path.t3.h">Redes, IA y videojuegos</h3>
-            <p data-i18n="path.t3.p">Certificación en redes (NAS-CBR), capacitaciones y un juego en Unity. En la UEES, proyectos de estructuras de datos y sistemas operativos.</p>
+            <p data-i18n="path.t3.p">Certificación en redes, capacitaciones de IA y un juego en Unity. En la UEES, proyectos de estructuras de datos y sistemas operativos.</p>
           </div>
         </li>
         <li>
@@ -117,32 +131,33 @@
       </ol>
     </section>
 
-    <!-- 4. Proyectos profesionales: bento de 5 celdas -->
+    <!-- 03 Proyectos -->
     <section class="block wrap" id="proyectos">
+      <p class="idx" aria-hidden="true">03</p>
       <h2 data-i18n="proj.title">Proyectos de producción</h2>
       <p class="note" data-i18n="proj.note">Los nombres de producto y de cliente son privados. Cuento qué construí y con qué.</p>
       <div class="bento">
-        <article class="cell cell--a">
+        <article class="cell cell--a tilt">
           <h3 data-i18n="proj.a.h">Plataforma de atención con IA</h3>
           <p data-i18n="proj.a.p">WhatsApp, Instagram y Google en una sola bandeja, con un asistente que responde con base en el conocimiento del negocio. Integración con la API de WhatsApp de Meta, Meta Ads y medición de conversiones.</p>
           <ul class="tags"><li>Go</li><li>React</li><li>TypeScript</li><li>Qdrant</li><li>Docker</li></ul>
         </article>
-        <article class="cell cell--b">
+        <article class="cell cell--b tilt">
           <h3 data-i18n="proj.b.h">Sistema para restaurantes</h3>
           <p data-i18n="proj.b.p">Punto de venta, comandas, impresión y facturación. En producción con un cliente real.</p>
           <ul class="tags"><li>Go</li><li>React</li><li>PostgreSQL</li></ul>
         </article>
-        <article class="cell cell--c">
+        <article class="cell cell--c tilt">
           <h3 data-i18n="proj.c.h">Facturación electrónica</h3>
           <p data-i18n="proj.c.p">Emisión de comprobantes y comunicación con el SRI de Ecuador.</p>
           <ul class="tags"><li>Go</li><li>XML</li></ul>
         </article>
-        <article class="cell cell--d">
+        <article class="cell cell--d tilt">
           <h3 data-i18n="proj.d.h">Comercio exterior</h3>
           <p data-i18n="proj.d.p">Lectura y verificación de documentos de importación.</p>
           <ul class="tags"><li>Go</li><li>React</li><li>SQL</li></ul>
         </article>
-        <article class="cell cell--e">
+        <article class="cell cell--e tilt">
           <h3 data-i18n="proj.e.h">Sistema de agentes de IA</h3>
           <p data-i18n="proj.e.p">Orquestación de varios agentes con reglas que bloquean lo peligroso y verificación antes de subir cambios.</p>
           <ul class="tags"><li>Claude</li><li>Codex</li><li>Git hooks</li></ul>
@@ -150,30 +165,33 @@
       </div>
     </section>
 
-    <!-- 5. Cómo trabajo: lista de verbos -->
+    <!-- 04 Método -->
     <section class="block wrap" id="metodo">
+      <p class="idx" aria-hidden="true">04</p>
       <h2 data-i18n="how.title">Cómo trabajo con agentes</h2>
       <div class="method">
-        <div><h3 data-i18n="how.a.h">Diseño</h3><p data-i18n="how.a.p">Defino el sistema, las reglas y qué significa terminado.</p></div>
-        <div><h3 data-i18n="how.b.h">Delego</h3><p data-i18n="how.b.p">Varios agentes escriben en ramas separadas, cada uno con una tarea acotada.</p></div>
-        <div><h3 data-i18n="how.c.h">Verifico</h3><p data-i18n="how.c.p">Otro agente revisa con evidencia, y hooks locales bloquean cambios peligrosos.</p></div>
-        <div><h3 data-i18n="how.d.h">Publico</h3><p data-i18n="how.d.p">Solo yo subo a producción, y compruebo que quedó funcionando.</p></div>
+        <div class="step tilt"><span class="step__n" aria-hidden="true">01</span><h3 data-i18n="how.a.h">Diseño</h3><p data-i18n="how.a.p">Defino el sistema, las reglas y qué significa terminado.</p></div>
+        <div class="step tilt"><span class="step__n" aria-hidden="true">02</span><h3 data-i18n="how.b.h">Delego</h3><p data-i18n="how.b.p">Varios agentes escriben en ramas separadas, cada uno con una tarea acotada.</p></div>
+        <div class="step tilt"><span class="step__n" aria-hidden="true">03</span><h3 data-i18n="how.c.h">Verifico</h3><p data-i18n="how.c.p">Otro agente revisa con evidencia, y hooks locales bloquean cambios peligrosos.</p></div>
+        <div class="step tilt"><span class="step__n" aria-hidden="true">04</span><h3 data-i18n="how.d.h">Publico</h3><p data-i18n="how.d.p">Solo yo subo a producción, y compruebo que quedó funcionando.</p></div>
       </div>
     </section>
 
-    <!-- 6. Certificaciones: libro de cifras -->
-    <section class="block wrap" id="certificaciones">
-      <h2 data-i18n="cert.title">Formación y certificaciones</h2>
-      <ul class="ledger">
-        <li><span class="num">280 h</span><div><h3>Full Stack Developer</h3><p data-i18n="cert.a">Coding Bootcamps ESPOL, enero de 2026.</p></div></li>
-        <li><span class="num">240 h</span><div><h3 data-i18n="cert.b.h">Prácticas profesionales</h3><p data-i18n="cert.b.p">Empresa de redes y tecnología, de enero a marzo de 2026.</p></div></li>
-        <li><span class="num">NAS-CBR</span><div><h3 data-i18n="cert.c.h">Redes y MikroTik</h3><p data-i18n="cert.c.p">Certificación en conceptos básicos de redes, noviembre de 2025.</p></div></li>
-        <li><span class="num">C1</span><div><h3 data-i18n="cert.d.h">Inglés avanzado</h3><p>ITEP.</p></div></li>
-      </ul>
+    <!-- 05 Lo que sé -->
+    <section class="block wrap" id="formacion">
+      <p class="idx" aria-hidden="true">05</p>
+      <h2 data-i18n="know.title">Lo que sé hacer</h2>
+      <div class="know">
+        <article class="know__c tilt"><h3 data-i18n="know.a.h">Full stack certificado</h3><p data-i18n="know.a.p">Bootcamp de ESPOL aprobado. Del servidor a la pantalla, con proyectos reales.</p></article>
+        <article class="know__c tilt"><h3 data-i18n="know.b.h">Redes y MikroTik</h3><p data-i18n="know.b.p">Configuro y administro redes y routers. Certificado en redes.</p></article>
+        <article class="know__c tilt"><h3 data-i18n="know.c.h">IA aplicada</h3><p data-i18n="know.c.p">Construyo agentes que atienden 24/7 y he dictado capacitaciones sobre cómo hacerlo.</p></article>
+        <article class="know__c tilt"><h3 data-i18n="know.d.h">Inglés avanzado</h3><p data-i18n="know.d.p">Leo, escribo y hablo inglés con fluidez. Puedo trabajar con equipos de cualquier país.</p></article>
+      </div>
     </section>
 
-    <!-- 7. Trabajos universitarios: carril con snap -->
+    <!-- 06 Universidad -->
     <section class="block wrap" id="universidad">
+      <p class="idx" aria-hidden="true">06</p>
       <h2 data-i18n="uni.title">Trabajos de la universidad</h2>
       <p class="note" data-i18n="uni.note">Código abierto en mi GitHub, materia por materia.</p>
       <ul class="rail" tabindex="0" aria-label="Repositorios">
@@ -188,9 +206,17 @@
       </ul>
     </section>
 
-    <!-- 8. Stack -->
+    <!-- 07 Herramientas: anillo 3D -->
     <section class="block wrap" id="stack">
+      <p class="idx" aria-hidden="true">07</p>
       <h2 data-i18n="stack.title">Herramientas</h2>
+      <div class="ring" id="ring" aria-hidden="true">
+        <ul class="ring__in" id="ring-in">
+          <li>Go</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li>
+          <li>Qdrant</li><li>n8n</li><li>Claude</li><li>Codex</li><li>MikroTik</li>
+          <li>Laravel</li><li>Linux</li>
+        </ul>
+      </div>
       <div class="stack">
         <div><h3>Backend</h3><p>Go, NestJS, Java, PHP y Laravel, Python, SQL, PostgreSQL</p></div>
         <div><h3>Frontend</h3><p>React, TypeScript, Angular, HTML y CSS</p></div>
@@ -199,7 +225,7 @@
       </div>
     </section>
 
-    <!-- 9. Contacto -->
+    <!-- Contacto -->
     <section class="contact wrap" id="contacto">
       <h2 data-i18n="contact.title">Hablemos.</h2>
       <p class="lead" data-i18n="contact.sub">Si tienes un producto con IA por construir o un equipo que necesita un ingeniero, escríbeme.</p>
@@ -217,5 +243,7 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/scene.js"></script>
+  <script src="assets/js/effects.js"></script>
 </body>
 </html>
