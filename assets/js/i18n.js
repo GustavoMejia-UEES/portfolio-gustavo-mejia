@@ -7,6 +7,8 @@ window.I18N_EN = {
   "nav.path": "Experience",
   "nav.projects": "Projects",
   "nav.contact": "Contact",
+  "menu.aria": "Menu",
+  "menu.label": "Menu",
   "theme.aria": "Switch theme",
   "theme.label": "Theme",
   "hero.status": "Guayaquil, Ecuador",

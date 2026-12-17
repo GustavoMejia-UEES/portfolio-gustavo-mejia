@@ -159,6 +159,9 @@
     lastX = e.clientX;
   }, { passive: true });
 
+  var lastY = window.scrollY;
+  window.addEventListener("scroll", function () { tYaw += (window.scrollY - lastY) * 0.05; lastY = window.scrollY; }, { passive: true });
+
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (en) {
       visible = en[0].isIntersecting;

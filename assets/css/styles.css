@@ -70,6 +70,7 @@ p{max-width:65ch}
 .nav__links a:hover::after{transform:scaleX(1)}
 .nav__tools{display:flex;gap:.5rem}
 .tool{font:inherit;font-size:.85rem;font-family:var(--mono);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:var(--r);padding:.35rem .7rem;cursor:pointer;transition:border-color .2s,background .2s}
+.tool--menu{display:none}
 .tool:hover{border-color:var(--ink-2);background:var(--surface)}
 
 /* Botones */
@@ -212,7 +213,10 @@ p{max-width:65ch}
   .method{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
-  .nav__links{display:none}
+  .tool--menu{display:inline-block}
+  .nav__links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1rem 1rem}
+  .nav.open .nav__links{display:flex}
+  .nav__links a{padding:.85rem 0;font-size:1.05rem;border-bottom:1px solid var(--line)}
   .timeline li{grid-template-columns:1fr;gap:.25rem}
   .stack,.method,.know{grid-template-columns:1fr}
   .ring{height:200px}

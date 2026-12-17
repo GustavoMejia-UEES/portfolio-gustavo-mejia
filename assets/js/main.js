@@ -76,6 +76,18 @@
     apply(lang === "es" ? "en" : "es");
   });
 
+  /* Menú móvil */
+  var navEl = document.querySelector(".nav"), menuBtn = document.getElementById("menu");
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () {
+      var open = navEl.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.querySelectorAll(".nav__links a").forEach(function (a) {
+      a.addEventListener("click", function () { navEl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); });
+    });
+  }
+
   /* Tema: claro u oscuro, sigue al sistema hasta que se elija */
   function currentTheme() {
     return root.dataset.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");

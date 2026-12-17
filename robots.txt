@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gustavomejia-uees.github.io/portfolio-gustavo-mejia/sitemap.xml

@@ -9,6 +9,12 @@
   <meta property="og:title" content="Gustavo Mejía | Ingeniero de IA y full-stack">
   <meta property="og:description" content="Ingeniero de IA que lleva software a producción. Guayaquil, Ecuador.">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gustavomejia-uees.github.io/portfolio-gustavo-mejia/">
+  <meta property="og:url" content="https://gustavomejia-uees.github.io/portfolio-gustavo-mejia/">
+  <meta property="og:image" content="https://gustavomejia-uees.github.io/portfolio-gustavo-mejia/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0b0e">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gustavo Mejía","jobTitle":"AI engineer and full-stack developer","address":{"@type":"PostalAddress","addressLocality":"Guayaquil","addressCountry":"EC"},"alumniOf":"Universidad Espíritu Santo","sameAs":["https://github.com/GustavoMejia-UEES"],"url":"https://gustavomejia-uees.github.io/portfolio-gustavo-mejia/"}</script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -28,13 +34,14 @@
   <header class="nav">
     <div class="wrap nav__in">
       <a class="brand" href="#inicio" aria-label="Gustavo Mejía"><span class="brand__dot" aria-hidden="true"></span>Gustavo Mejía</a>
-      <nav class="nav__links" aria-label="Principal">
+      <nav class="nav__links" id="menu-links" aria-label="Principal">
         <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
         <a href="#trayectoria" data-i18n="nav.path">Trayectoria</a>
         <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
         <a href="#contacto" data-i18n="nav.contact">Contacto</a>
       </nav>
       <div class="nav__tools">
+        <button class="tool tool--menu" id="menu" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Menú" data-i18n-aria="menu.aria"><span data-i18n="menu.label">Menú</span></button>
         <button class="tool" id="lang" type="button" aria-label="Cambiar idioma">EN</button>
         <button class="tool" id="theme" type="button" aria-label="Cambiar tema" data-i18n-aria="theme.aria"><span data-i18n="theme.label">Tema</span></button>
       </div>

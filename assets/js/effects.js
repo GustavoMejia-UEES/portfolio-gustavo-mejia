@@ -74,6 +74,15 @@
       }, { passive: true });
     }
 
+    /* Botones magnéticos: se acercan un poco al cursor */
+    $$(".btn, .tool").forEach(function (b) {
+      b.addEventListener("pointermove", function (ev) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((ev.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + "px " + ((ev.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + "px";
+      });
+      b.addEventListener("pointerleave", function () { b.style.translate = "0 0"; });
+    });
+
     /* Luz suave que sigue al cursor */
     var glow = $("#glow"), gx = 0, gy = 0, tx = 0, ty = 0, gr = 0;
     if (glow) {
