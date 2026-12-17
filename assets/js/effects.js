@@ -98,6 +98,15 @@
     }
   }
 
+  /* Filtro de proyectos de la universidad */
+  var fb = $$("#filters button"), repos = $$(".repos li");
+  fb.forEach(function (b) {
+    b.addEventListener("click", function () {
+      fb.forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      repos.forEach(function (li) { li.hidden = b.dataset.f !== "all" && li.dataset.cat !== b.dataset.f && li.dataset.cat !== undefined; });
+    });
+  });
+
   /* Anillo 3D de herramientas: gira solo y se arrastra con el dedo o el ratón */
   var ring = $("#ring"), rin = $("#ring-in");
   if (ring && rin) {
